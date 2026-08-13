@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MP Tuts | First-Year Maths & Stats Tutoring</title>
+  <meta name="description" content="Professional first-year tutoring in Statistics, Mathematics & Calculus by Mojalefa Progress Mokhathi, BSc Mathematical Statistics Graduate. R250 per 4-hour session.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-primary: #111111; --text-secondary: #555555; --text-tertiary: #888888; --text-quaternary: #aaaaaa;
+      --surface: #ffffff; --surface-raised: #fafafa; --surface-muted: #f3f3f3; --border: #e5e5e5;
+      --positive: #16a34a; --accent: #2563eb; --danger: #dc2626;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 12px; --transition: 0.15s ease-out;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text-primary: #f0f0f0; --text-secondary: #b0b0b0; --text-tertiary: #808080; --text-quaternary: #606060;
+        --surface: #0a0a0a; --surface-raised: #141414; --surface-muted: #1c1c1c; --border: #2a2a2a;
+        --positive: #22c55e; --accent: #3b82f6; --danger: #ef4444;
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-primary); background: var(--surface); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    button, input, a { font: inherit; color: inherit; }
+    svg { display: block; }
+    .mp-nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--surface-raised) 92%, transparent); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .mp-nav-inner { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .mp-logo { font-size: 20px; font-weight: 600; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; }
+    .mp-logo svg { width: 24px; height: 24px; color: var(--text-primary); }
+    .mp-nav-links { display: flex; gap: 24px; align-items: center; }
+    .mp-nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
+    .mp-nav-links a:hover { color: var(--text-primary); }
+    .mp-nav-cta { background: var(--text-primary); color: var(--surface); border: none; padding: 8px 16px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity var(--transition); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .mp-nav-cta:hover { opacity: 0.85; }
+    .mp-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 4px; color: var(--text-primary); }
+    .mp-hero { padding: 80px 20px 56px; max-width: 960px; margin: 0 auto; }
+    .mp-hero-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--text-tertiary); background: var(--surface-muted); padding: 6px 12px; border-radius: var(--radius-sm); margin-bottom: 20px; border: 1px solid var(--border); }
+    .mp-hero h1 { font-size: 44px; font-weight: 600; line-height: 1.08; letter-spacing: -0.5px; margin-bottom: 18px; max-width: 620px; }
+    .mp-hero p { font-size: 18px; color: var(--text-secondary); max-width: 560px; margin-bottom: 32px; line-height: 1.55; }
+    .mp-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mp-btn-primary { background: var(--text-primary); color: var(--surface); border: none; padding: 13px 26px; border-radius: var(--radius-md); font-size: 15px; font-weight: 500; cursor: pointer; transition: opacity var(--transition), transform var(--transition); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .mp-btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .mp-btn-secondary { background: transparent; color: var(--text-primary); border: 1px solid var(--border); padding: 13px 26px; border-radius: var(--radius-md); font-size: 15px; font-weight: 500; cursor: pointer; transition: background var(--transition), border-color var(--transition); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .mp-btn-secondary:hover { background: var(--surface-muted); border-color: var(--text-tertiary); }
+    .mp-section { padding: 56px 20px; max-width: 960px; margin: 0 auto; }
+    .mp-section-title { font-size: 28px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .mp-section-sub { font-size: 16px; color: var(--text-secondary); margin-bottom: 36px; }
+    .mp-about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .mp-about-card { background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+    .mp-about-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .mp-about-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.65; }
+    .mp-cred-list { list-style: none; margin-top: 16px; }
+    .mp-cred-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--text-secondary); margin-bottom: 10px; }
+    .mp-cred-list li svg { width: 18px; height: 18px; min-width: 18px; margin-top: 2px; color: var(--positive); }
+    .mp-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .mp-service-card { background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition); }
+    .mp-service-card:hover { border-color: var(--text-tertiary); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    .mp-service-icon { width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--surface-muted); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; color: var(--text-primary); border: 1px solid var(--border); }
+    .mp-service-icon svg { width: 22px; height: 22px; }
+    .mp-service-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .mp-service-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+    .mp-service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .mp-tag { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+    .mp-pricing-card { background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px 32px; max-width: 460px; margin: 0 auto; text-align: center; }
+    .mp-pricing-card .mp-price-label { font-size: 13px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.8px; }
+    .mp-pricing-card .mp-price { font-size: 48px; font-weight: 600; line-height: 1; margin: 10px 0 6px; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+    .mp-pricing-card .mp-price span { font-size: 16px; font-weight: 400; color: var(--text-secondary); letter-spacing: 0; }
+    .mp-pricing-card .mp-price-note { font-size: 14px; color: var(--text-tertiary); margin-bottom: 28px; }
+    .mp-pricing-features { list-style: none; text-align: left; max-width: 280px; margin: 0 auto 28px; }
+    .mp-pricing-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-secondary); margin-bottom: 10px; }
+    .mp-pricing-features li svg { width: 18px; height: 18px; color: var(--positive); min-width: 18px; }
+    .mp-contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 540px; margin: 0 auto; }
+    .mp-contact-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 24px; border-radius: var(--radius-md); font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--border); background: var(--surface-raised); color: var(--text-primary); transition: background var(--transition), border-color var(--transition), transform var(--transition); cursor: pointer; }
+    .mp-contact-btn:hover { transform: translateY(-1px); }
+    .mp-contact-btn.whatsapp { background: color-mix(in srgb, var(--positive) 8%, transparent); border-color: color-mix(in srgb, var(--positive) 25%, transparent); color: var(--positive); }
+    .mp-contact-btn.whatsapp:hover { background: color-mix(in srgb, var(--positive) 14%, transparent); }
+    .mp-contact-btn.email { background: color-mix(in srgb, var(--accent) 8%, transparent); border-color: color-mix(in srgb, var(--accent) 25%, transparent); color: var(--accent); }
+    .mp-contact-btn.email:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    .mp-footer { border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; font-size: 13px; color: var(--text-quaternary); max-width: 960px; margin: 0 auto; }
+    @media (max-width: 720px) {
+      .mp-nav-links { display: none; } .mp-menu-btn { display: block; }
+      .mp-hero { padding: 48px 20px 40px; } .mp-hero h1 { font-size: 32px; }
+      .mp-about-grid { grid-template-columns: 1fr; } .mp-services-grid { grid-template-columns: 1fr; }
+      .mp-contact-grid { grid-template-columns: 1fr; } .mp-pricing-card { padding: 32px 24px; }
+      .mp-pricing-card .mp-price { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="mp-nav">
+    <div class="mp-nav-inner">
+      <div class="mp-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.2414 6.20491C10.7108 3.80117 13.895 3.23962 15.1584 5.33772C15.4147 5.76355 15.2776 6.31672 14.8518 6.57307C14.426 6.82914 13.8728 6.69208 13.6164 6.26643C13.2032 5.57996 12.1618 5.76338 12.008 6.54964L11.6243 8.51546H13.3332C13.8302 8.51552 14.2336 8.91883 14.2336 9.41585C14.2336 9.91286 13.8302 10.3162 13.3332 10.3162H11.2727L9.85375 17.5858C9.25329 20.6612 4.9101 20.8166 4.09203 17.7918C3.96234 17.312 4.24705 16.8171 4.7268 16.6873C5.20646 16.558 5.70066 16.8424 5.83031 17.3221C6.15107 18.5066 7.85185 18.4457 8.08715 17.241L9.43871 10.3162H7.70434C7.20728 10.3162 6.80395 9.9129 6.80395 9.41585C6.80395 8.91879 7.20728 8.51546 7.70434 8.51546H9.79027L10.2414 6.20491Z" fill="currentColor"/>
+          <path d="M17.2221 12.7502C17.5736 12.3988 18.1441 12.3989 18.4956 12.7502C18.8471 13.1017 18.847 13.6722 18.4956 14.0236L16.8696 15.6496L18.4956 17.2756C18.847 17.627 18.847 18.1976 18.4956 18.549C18.1441 18.9005 17.5736 18.9005 17.2221 18.549L15.5962 16.9231L13.9702 18.549C13.6187 18.9005 13.0482 18.9005 12.6968 18.549C12.3454 18.1976 12.3453 17.627 12.6968 17.2756L14.3227 15.6496L12.6968 14.0236C12.3453 13.6722 12.3453 13.1017 12.6968 12.7502C13.0482 12.3988 13.6187 12.3988 13.9702 12.7502L15.5962 14.3762L17.2221 12.7502Z" fill="currentColor"/>
+        </svg>
+        MP Tuts
+      </div>
+      <div class="mp-nav-links">
+        <a href="#about">About</a>
+        <a href="#modules">Modules</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact" class="mp-nav-cta">
+          Book a session
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M19.8858 4.91303C19.884 4.41725 19.4816 4.01629 18.9858 4.01629L11.1532 4.01629C10.6562 4.01629 10.2532 4.41923 10.2532 4.91629C10.2532 5.41334 10.6562 5.81629 11.1532 5.81629L16.8161 5.81629L4.29345 18.3642C3.94233 18.7161 3.94291 19.2859 4.29473 19.637C4.64656 19.9882 5.21641 19.9876 5.56752 19.6358L18.0936 7.08434L18.1142 12.7805C18.116 13.2775 18.5204 13.679 19.0175 13.6772C19.5145 13.6754 19.916 13.271 19.9142 12.774L19.8858 4.91303Z" fill="currentColor"/>
+          </svg>
+        </a>
+      </div>
+      <button class="mp-menu-btn" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M4.09998 5.99998C4.09998 5.50292 4.50292 5.09998 4.99998 5.09998H19C19.497 5.09998 19.9 5.50292 19.9 5.99998C19.9 6.49703 19.497 6.89998 19 6.89998H4.99998C4.50292 6.89998 4.09998 6.49703 4.09998 5.99998ZM4.09998 12C4.09998 11.5029 4.50292 11.1 4.99998 11.1H13C13.497 11.1 13.9 11.5029 13.9 12C13.9 12.497 13.497 12.9 13 12.9H4.99998C4.50292 12.9 4.09998 12.497 4.09998 12ZM4.09998 18C4.09998 17.5029 4.50292 17.1 4.99998 17.1H13C13.497 17.1 13.9 17.5029 13.9 18C13.9 18.497 13.497 18.9 13 18.9H4.99998C4.50292 18.9 4.09998 18.497 4.09998 18Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <section class="mp-hero">
+    <div class="mp-hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11.9997 12.8779C16.0197 12.878 19.4393 15.3848 20.7048 18.8828C21.0812 19.9234 20.2782 20.8962 19.2038 21.0137L18.9861 21.0264H5.0134L4.79562 21.0137C3.7213 20.8961 2.91743 19.9233 3.29367 18.8828C4.55905 15.3847 7.9797 12.8781 11.9997 12.8779ZM11.9997 14.6777C8.84467 14.6779 6.17462 16.5794 5.09152 19.2256H18.9079C17.8248 16.5793 15.1549 14.6778 11.9997 14.6777ZM12.2312 3.00586C14.6088 3.1264 16.4997 5.09239 16.4997 7.5L16.4939 7.73145C16.3734 10.1091 14.4073 11.9999 11.9997 12C9.59225 11.9998 7.62604 10.109 7.50558 7.73145L7.49973 7.5C7.49973 5.01485 9.51462 3.00021 11.9997 3L12.2312 3.00586ZM11.9997 4.7998C10.5087 4.80001 9.29953 6.00896 9.29953 7.5C9.29953 8.99104 10.5087 10.2 11.9997 10.2002C13.4908 10.2001 14.6999 8.99112 14.6999 7.5C14.6999 6.00888 13.4908 4.79989 11.9997 4.7998Z" fill="currentColor"/>
+      </svg>
+      BSc Mathematical Statistics Graduate
+    </div>
+    <h1>First-year maths & stats tutoring that actually makes sense.</h1>
+    <p>Hi, I am Mojalefa Progress Mokhathi. I help first-year university students master Statistics, Mathematics, and Calculus through structured, patient, and results-driven sessions.</p>
+    <div class="mp-hero-actions">
+      <a href="https://wa.me/27780665913" target="_blank" rel="noopener" class="mp-btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M18 4.09961C20.1539 4.09961 21.9004 5.84609 21.9004 8V16C21.9004 18.1539 20.1539 19.9004 18 19.9004H6C3.84609 19.9004 2.09961 18.1539 2.09961 16V8C2.09961 5.84609 3.84609 4.09961 6 4.09961H18ZM3.90039 16C3.90039 17.1598 4.8402 18.0996 6 18.0996H18C19.1598 18.0996 20.0996 17.1598 20.0996 16V9.49805L13.5361 13.5361C12.5955 14.1147 11.4075 14.1084 10.4727 13.5205L3.90039 9.38672V16ZM6 5.90039C5.0746 5.90039 4.29039 6.49909 4.01074 7.33008L11.4316 11.9971C11.7861 12.2199 12.2361 12.2222 12.5928 12.0029L20.0195 7.43457C19.7725 6.54993 18.9636 5.90039 18 5.90039H6Z" fill="currentColor"/>
+        </svg>
+        WhatsApp me
+      </a>
+      <a href="#modules" class="mp-btn-secondary">
+        See modules
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.3994 12.4863C12.396 10.8789 14.2659 9.99419 15.5068 11.0156L21.3887 15.8594C22.6251 16.8787 22.1145 18.8522 20.5918 19.1816L20.4404 19.207L17.6953 19.5889C17.6853 19.5903 17.675 19.5934 17.666 19.5977L17.6416 19.6143L15.6055 21.4961L15.4902 21.5957C14.3092 22.5333 12.5401 21.7604 12.4238 20.2568L12.417 20.1045L12.3994 12.4863ZM14.2568 12.3916C14.2298 12.4044 14.2145 12.4205 14.209 12.4287C14.2068 12.4321 14.2055 12.4358 14.2041 12.4404C14.2028 12.4447 14.1992 12.4578 14.1992 12.4824L14.2168 20.0996L14.2227 20.1445C14.2241 20.149 14.2254 20.1522 14.2275 20.1553C14.2329 20.1629 14.2486 20.1788 14.2773 20.1914C14.3063 20.204 14.329 20.2044 14.3379 20.2031C14.3414 20.2026 14.3446 20.2011 14.3486 20.1992C14.3527 20.1972 14.3649 20.1912 14.3838 20.1738L16.4199 18.292L16.5156 18.2041L16.623 18.1299L16.6475 18.1133L16.7646 18.0342L16.8916 17.9727C17.104 17.8715 17.3 17.827 17.4443 17.8066H17.4473L20.1475 17.4307L20.2217 17.417C20.231 17.4143 20.2373 17.4141 20.2393 17.4131C20.2419 17.4115 20.2448 17.4086 20.248 17.4053C20.2562 17.3968 20.27 17.378 20.2773 17.3486C20.2846 17.3193 20.2817 17.298 20.2793 17.29C20.2783 17.2869 20.2761 17.2833 20.2734 17.2793C20.2707 17.2752 20.2631 17.2637 20.2441 17.248V17.249L14.3623 12.4053C14.3434 12.3898 14.3313 12.3836 14.3271 12.3818C14.323 12.3802 14.3192 12.3793 14.3154 12.3789C14.3054 12.378 14.2834 12.3791 14.2568 12.3916ZM18.6797 2.00488C20.5292 2.09842 22 3.62727 22 5.5L21.9951 13H20.2002V9H3.7998V16C3.7998 16.9389 4.56112 17.7002 5.5 17.7002H11V19.5H5.5L5.32031 19.4951C3.53035 19.4046 2.09541 17.9697 2.00488 16.1797L2 16V5.5C2 3.62727 3.47083 2.09842 5.32031 2.00488L5.5 2H18.5L18.6797 2.00488ZM5.5 3.7998C4.61979 3.7998 3.89565 4.46893 3.80859 5.32617L3.7998 5.5V7.2002H20.2002V5.5C20.2002 4.61979 19.5311 3.89565 18.6738 3.80859L18.5 3.7998H5.5ZM7.3916 4.60449C7.84564 4.65038 8.2002 5.03386 8.2002 5.5C8.2002 5.96614 7.84564 6.34962 7.3916 6.39551L7.2998 6.40039H5.5C5.00294 6.40039 4.59961 5.99706 4.59961 5.5C4.59961 5.00294 5.00294 4.59961 5.5 4.59961H7.2998L7.3916 4.60449Z" fill="currentColor"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="mp-section" id="about">
+    <h2 class="mp-section-title">About your tutor</h2>
+    <p class="mp-section-sub">Credentials and teaching approach</p>
+    <div class="mp-about-grid">
+      <div class="mp-about-card">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11.9997 12.8779C16.0197 12.878 19.4393 15.3848 20.7048 18.8828C21.0812 19.9234 20.2782 20.8962 19.2038 21.0137L18.9861 21.0264H5.0134L4.79562 21.0137C3.7213 20.8961 2.91743 19.9233 3.29367 18.8828C4.55905 15.3847 7.9797 12.8781 11.9997 12.8779ZM11.9997 14.6777C8.84467 14.6779 6.17462 16.5794 5.09152 19.2256H18.9079C17.8248 16.5793 15.1549 14.6778 11.9997 14.6777ZM12.2312 3.00586C14.6088 3.1264 16.4997 5.09239 16.4997 7.5L16.4939 7.73145C16.3734 10.1091 14.4073 11.9999 11.9997 12C9.59225 11.9998 7.62604 10.109 7.50558 7.73145L7.49973 7.5C7.49973 5.01485 9.51462 3.00021 11.9997 3L12.2312 3.00586ZM11.9997 4.7998C10.5087 4.80001 9.29953 6.00896 9.29953 7.5C9.29953 8.99104 10.5087 10.2 11.9997 10.2002C13.4908 10.2001 14.6999 8.99112 14.6999 7.5C14.6999 6.00888 13.4908 4.79989 11.9997 4.7998Z" fill="currentColor"/>
+          </svg>
+          Mojalefa Progress Mokhathi
+        </h3>
+        <p>I hold a BSc in Mathematical Statistics and specialise in helping first-year students build strong foundations in quantitative subjects. My sessions focus on clarity, practice, and building confidence step by step.</p>
+      </div>
+      <div class="mp-about-card">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.2414 6.20491C10.7108 3.80117 13.895 3.23962 15.1584 5.33772C15.4147 5.76355 15.2776 6.31672 14.8518 6.57307C14.426 6.82914 13.8728 6.69208 13.6164 6.26643C13.2032 5.57996 12.1618 5.76338 12.008 6.54964L11.6243 8.51546H13.3332C13.8302 8.51552 14.2336 8.91883 14.2336 9.41585C14.2336 9.91286 13.8302 10.3162 13.3332 10.3162H11.2727L9.85375 17.5858C9.25329 20.6612 4.9101 20.8166 4.09203 17.7918C3.96234 17.312 4.24705 16.8171 4.7268 16.6873C5.20646 16.558 5.70066 16.8424 5.83031 17.3221C6.15107 18.5066 7.85185 18.4457 8.08715 17.241L9.43871 10.3162H7.70434C7.20728 10.3162 6.80395 9.9129 6.80395 9.41585C6.80395 8.91879 7.20728 8.51546 7.70434 8.51546H9.79027L10.2414 6.20491Z" fill="currentColor"/>
+            <path d="M17.2221 12.7502C17.5736 12.3988 18.1441 12.3989 18.4956 12.7502C18.8471 13.1017 18.847 13.6722 18.4956 14.0236L16.8696 15.6496L18.4956 17.2756C18.847 17.627 18.847 18.1976 18.4956 18.549C18.1441 18.9005 17.5736 18.9005 17.2221 18.549L15.5962 16.9231L13.9702 18.549C13.6187 18.9005 13.0482 18.9005 12.6968 18.549C12.3454 18.1976 12.3453 17.627 12.6968 17.2756L14.3227 15.6496L12.6968 14.0236C12.3453 13.6722 12.3453 13.1017 12.6968 12.7502C13.0482 12.3988 13.6187 12.3988 13.9702 12.7502L15.5962 14.3762L17.2221 12.7502Z" fill="currentColor"/>
+          </svg>
+          Why students choose MP Tuts
+        </h3>
+        <ul class="mp-cred-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.3027 5.9053C19.6542 5.55397 20.2247 5.55388 20.5761 5.9053C20.9273 6.25675 20.9273 6.82734 20.5761 7.17874L9.65911 18.0948C9.30773 18.4461 8.73814 18.446 8.38665 18.0948L3.42376 13.1328C3.0726 12.7814 3.07263 12.2118 3.42376 11.8604C3.77524 11.509 4.34575 11.5089 4.6972 11.8604L9.02239 16.1856L19.3027 5.9053Z" fill="currentColor"/></svg>
+            Degree-level expertise in Mathematical Statistics
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.3027 5.9053C19.6542 5.55397 20.2247 5.55388 20.5761 5.9053C20.9273 6.25675 20.9273 6.82734 20.5761 7.17874L9.65911 18.0948C9.30773 18.4461 8.73814 18.446 8.38665 18.0948L3.42376 13.1328C3.0726 12.7814 3.07263 12.2118 3.42376 11.8604C3.77524 11.509 4.34575 11.5089 4.6972 11.8604L9.02239 16.1856L19.3027 5.9053Z" fill="currentColor"/></svg>
+            Focused on first-year university curriculum
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.3027 5.9053C19.6542 5.55397 20.2247 5.55388 20.5761 5.9053C20.9273 6.25675 20.9273 6.82734 20.5761 7.17874L9.65911 18.0948C9.30773 18.4461 8.73814 18.446 8.38665 18.0948L3.42376 13.1328C3.0726 12.7814 3.07263 12.2118 3.42376 11.8604C3.77524 11.509 4.34575 11.5089 4.6972 11.8604L9.02239 16.1856L19.3027 5.9053Z" fill="currentColor"/></svg>
+            Patient, structured, and results-driven approach
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.3027 5.9053C19.6542 5.55397 20.2247 5.55388 20.5761 5.9053C20.9273 6.25675 20.9273 6.82734 20.5761 7.17874L9.65911 18.0948C9.30773 18.4461 8.73814 18.446 8.38665 18.0948L3.42376 13.1328C3.0726 12.7814 3.07263 12.2118 3.42376 11.8604C3.77524 11.509 4.34575 11.5089 4.6972 11.8604L9.02239 16.1856L19.3027 5.9053Z" fill="currentColor"/></svg>
+            Flexible scheduling to fit your timetable
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mp-section" id="modules">
+    <h2 class="mp-section-title">Modules covered</h2>
+    <p class="mp-section-sub">First-year university level — all sessions tailored to your course content</p>
+    <div class="mp-services-grid">
+      <div class="mp-service-card">
+        <div class="mp-service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.2414 6.20491C10.7108 3.80117 13.895 3.23962 15.1584 5.33772C15.4147 5.76355 15.2776 6.31672 14.8518 6.57307C14.426 6.82914 13.8728 6.69208 13.6164 6.26643C13.2032 5.57996 12.1618 5.76338 12.008 6.54964L11.6243 8.51546H13.3332C13.8302 8.51552 14.2336 8.91883 14.2336 9.41585C14.2336 9.91286 13.8302 10.3162 13.3332 10.3162H11.2727L9.85375 17.5858C9.25329 20.6612 4.9101 20.8166 4.09203 17.7918C3.96234 17.312 4.24705 16.8171 4.7268 16.6873C5.20646 16.558 5.70066 16.8424 5.83031 17.3221C6.15107 18.5066 7.85185 18.4457 8.08715 17.241L9.43871 10.3162H7.70434C7.20728 10.3162 6.80395 9.9129 6.80395 9.41585C6.80395 8.91879 7.20728 8.51546 7.70434 8.51546H9.79027L10.2414 6.20491Z" fill="currentColor"/>
+            <path d="M17.2221 12.7502C17.5736 12.3988 18.1441 12.3989 18.4956 12.7502C18.8471 13.1017 18.847 13.6722 18.4956 14.0236L16.8696 15.6496L18.4956 17.2756C18.847 17.627 18.847 18.1976 18.4956 18.549C18.1441 18.9005 17.5736 18.9005 17.2221 18.549L15.5962 16.9231L13.9702 18.549C13.6187 18.9005 13.0482 18.9005 12.6968 18.549C12.3454 18.1976 12.3453 17.627 12.6968 17.2756L14.3227 15.6496L12.6968 14.0236C12.3453 13.6722 12.3453 13.1017 12.6968 12.7502C13.0482 12.3988 13.6187 12.3988 13.9702 12.7502L15.5962 14.3762L17.2221 12.7502Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Mathematics</h3>
+        <p>Algebra, trigonometry, functions, sequences & series, and foundational proofs. We rebuild concepts from the ground up so they stick.</p>
+        <div class="mp-service-tags">
+          <span class="mp-tag">Algebra</span>
+          <span class="mp-tag">Trig</span>
+          <span class="mp-tag">Proofs</span>
+        </div>
+      </div>
+      <div class="mp-service-card">
+        <div class="mp-service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.2414 6.20491C10.7108 3.80117 13.895 3.23962 15.1584 5.33772C15.4147 5.76355 15.2776 6.31672 14.8518 6.57307C14.426 6.82914 13.8728 6.69208 13.6164 6.26643C13.2032 5.57996 12.1618 5.76338 12.008 6.54964L11.6243 8.51546H13.3332C13.8302 8.51552 14.2336 8.91883 14.2336 9.41585C14.2336 9.91286 13.8302 10.3162 13.3332 10.3162H11.2727L9.85375 17.5858C9.25329 20.6612 4.9101 20.8166 4.09203 17.7918C3.96234 17.312 4.24705 16.8171 4.7268 16.6873C5.20646 16.558 5.70066 16.8424 5.83031 17.3221C6.15107 18.5066 7.85185 18.4457 8.08715 17.241L9.43871 10.3162H7.70434C7.20728 10.3162 6.80395 9.9129 6.80395 9.41585C6.80395 8.91879 7.20728 8.51546 7.70434 8.51546H9.79027L10.2414 6.20491Z" fill="currentColor"/>
+            <path d="M17.2221 12.7502C17.5736 12.3988 18.1441 12.3989 18.4956 12.7502C18.8471 13.1017 18.847 13.6722 18.4956 14.0236L16.8696 15.6496L18.4956 17.2756C18.847 17.627 18.847 18.1976 18.4956 18.549C18.1441 18.9005 17.5736 18.9005 17.2221 18.549L15.5962 16.9231L13.9702 18.549C13.6187 18.9005 13.0482 18.9005 12.6968 18.549C12.3454 18.1976 12.3453 17.627 12.6968 17.2756L14.3227 15.6496L12.6968 14.0236C12.3453 13.6722 12.3453 13.1017 12.6968 12.7502C13.0482 12.3988 13.6187 12.3988 13.9702 12.7502L15.5962 14.3762L17.2221 12.7502Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Calculus</h3>
+        <p>Limits, differentiation, integration, and applications. I break down each rule with worked examples so you can solve exam problems with confidence.</p>
+        <div class="mp-service-tags">
+          <span class="mp-tag">Limits</span>
+          <span class="mp-tag">Derivatives</span>
+          <span class="mp-tag">Integrals</span>
+        </div>
+      </div>
+      <div class="mp-service-card">
+        <div class="mp-service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.2414 6.20491C10.7108 3.80117 13.895 3.23962 15.1584 5.33772C15.4147 5.76355 15.2776 6.31672 14.8518 6.57307C14.426 6.82914 13.8728 6.69208 13.6164 6.26643C13.2032 5.57996 12.1618 5.76338 12.008 6.54964L11.6243 8.51546H13.3332C13.8302 8.51552 14.2336 8.91883 14.2336 9.41585C14.2336 9.91286 13.8302 10.3162 13.3332 10.3162H11.2727L9.85375 17.5858C9.25329 20.6612 4.9101 20.8166 4.09203 17.7918C3.96234 17.312 4.24705 16.8171 4.7268 16.6873C5.20646 16.558 5.70066 16.8424 5.83031 17.3221C6.15107 18.5066 7.85185 18.4457 8.08715 17.241L9.43871 10.3162H7.70434C7.20728 10.3162 6.80395 9.9129 6.80395 9.41585C6.80395 8.91879 7.20728 8.51546 7.70434 8.51546H9.79027L10.2414 6.20491Z" fill="currentColor"/>
+            <path d="M17.2221 12.7502C17.5736 12.3988 18.1441 12.3989 18.4956 12.7502C18.8471 13.1017 18.847 13.6722 18.4956 14.0236L16.8696 15.6496L18.4956 17.2756C18.847 17.627 18.847 18.1976 18.4956 18.549C18.1441 18.9005 17.5736 18.9005 17.2221 18.549L15.5962 16.9231L13.9702 18.549C13.6187 18.9005 13.0482 18.9005 12.6968 18.549C12.3454 18.1976 12.3453 17.627 12.6968 17.2756L14.3227 15.6496L12.6968 14.0236C12.3453 13.6722 12.3453 13.1017 12.6968 12.7502C13.0482 12.3988 13.6187 12.3988 13.9702 12.7502L15.5962 14.3762L17.2221 12.7502Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Statistics</h3>
+        <p>Descriptive & inferential stats, probability distributions, hypothesis testing, and regression. Taught by a Mathematical Statistics graduate.</p>
+        <div class="mp-service-tags">
+          <span class="mp-tag">Probability</span>
+          <span class="mp-tag">Hypothesis tests</span>
+          <span class="mp-tag">Regression</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mp-section" id="pricing">
+    <h2 class="mp-section-title">Simple, transparent pricing</h2>
+    <p class="mp-section-sub">No hidden fees. One flat rate for focused, high-value tutoring.</p>
+    <div class="mp-pricing-card">
+      <div class="mp-price-label">Per session</div>
+      <div class="mp-price">R250 <span>/ 4 hours</span></div>
+      <div class="mp-price-note">Approximately R62.50 per hour of dedicated tutoring</div>
+      <ul class="mp-pricing-features">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.3027 5.9053C19.6542 5.55397 20.2247 5.55388 20.5761 5.9053C20.9273 6.25675 20.9273 6.82734 20.5761 7.17874L9.65911 18.0948C9.30773 18.4461 8.73814 18.446 8.38665 18.0948L3.42376 13.1328C3.0726 12.7814 3.07263 12.2118 3.42376 11.8604C3.77524 11.509 4.34575 11.5089 4.6972 11.8604L9.02239 16.1856L19.3027 5.9053Z" fill="currentColor"/></svg>
+          4 hours of focused tutoring
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.3027 5.9053C19.6542 5.55397 20.2247 5.55388 20.5761 5.9053C20.9273 6.25675 20.9273 6.82734 20.5761 7.17874L9.65911 18.0948C9.30773 18.4461 8.73814 18.446 8.38665 18.0948L3.42376 13.1328C3.0726 12.7814 3.07263 12.2118 3.42376 11.8604C3.77524 11.509 4.34575 11.5089 4.6972 11.8604L9.02239 16.1856L19.3027 5.9053Z" fill="currentColor"/></svg>
+          Customised to your module & pace
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.3027 5.9053C19.6542 5.55397 20.2247 5.55388 20.5761 5.9053C20.9273 6.25675 20.9273 6.82734 20.5761 7.17874L9.65911 18.0948C9.30773 18.4461 8.73814 18.446 8.38665 18.0948L3.42376 13.1328C3.0726 12.7814 3.07263 12.2118 3.42376 11.8604C3.77524 11.509 4.34575 11.5089 4.6972 11.8604L9.02239 16.1856L19.3027 5.9053Z" fill="currentColor"/></svg>
+          Past-paper & problem-solving practice
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.3027 5.9053C19.6542 5.55397 20.2247 5.55388 20.5761 5.9053C20.9273 6.25675 20.9273 6.82734 20.5761 7.17874L9.65911 18.0948C9.30773 18.4461 8.73814 18.446 8.38665 18.0948L3.42376 13.1328C3.0726 12.7814 3.07263 12.2118 3.42376 11.8604C3.77524 11.509 4.34575 11.5089 4.6972 11.8604L9.02239 16.1856L19.3027 5.9053Z" fill="currentColor"/></svg>
+          In-person or online options
+        </li>
+      </ul>
+      <a href="https://wa.me/27780665913" target="_blank" rel="noopener" class="mp-btn-primary" style="width:100%;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M18 4.09961C20.1539 4.09961 21.9004 5.84609 21.9004 8V16C21.9004 18.1539 20.1539 19.9004 18 19.9004H6C3.84609 19.9004 2.09961 18.1539 2.09961 16V8C2.09961 5.84609 3.84609 4.09961 6 4.09961H18ZM3.90039 16C3.90039 17.1598 4.8402 18.0996 6 18.0996H18C19.1598 18.0996 20.0996 17.1598 20.0996 16V9.49805L13.5361 13.5361C12.5955 14.1147 11.4075 14.1084 10.4727 13.5205L3.90039 9.38672V16ZM6 5.90039C5.0746 5.90039 4.29039 6.49909 4.01074 7.33008L11.4316 11.9971C11.7861 12.2199 12.2361 12.2222 12.5928 12.0029L20.0195 7.43457C19.7725 6.54993 18.9636 5.90039 18 5.90039H6Z" fill="currentColor"/>
+        </svg>
+        Book via WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <section class="mp-section" id="contact">
+    <h2 class="mp-section-title">Get in touch</h2>
+    <p class="mp-section-sub">Ready to improve your marks? Reach out and let us set up your first session.</p>
+    <div class="mp-contact-grid">
+      <a href="https://wa.me/27780665913" target="_blank" rel="noopener" class="mp-contact-btn whatsapp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M18 4.09961C20.1539 4.09961 21.9004 5.84609 21.9004 8V16C21.9004 18.1539 20.1539 19.9004 18 19.9004H6C3.84609 19.9004 2.09961 18.1539 2.09961 16V8C2.09961 5.84609 3.84609 4.09961 6 4.09961H18ZM3.90039 16C3.90039 17.1598 4.8402 18.0996 6 18.0996H18C19.1598 18.0996 20.0996 17.1598 20.0996 16V9.49805L13.5361 13.5361C12.5955 14.1147 11.4075 14.1084 10.4727 13.5205L3.90039 9.38672V16ZM6 5.90039C5.0746 5.90039 4.29039 6.49909 4.01074 7.33008L11.4316 11.9971C11.7861 12.2199 12.2361 12.2222 12.5928 12.0029L20.0195 7.43457C19.7725 6.54993 18.9636 5.90039 18 5.90039H6Z" fill="currentColor"/>
+        </svg>
+        WhatsApp: 078 066 5913
+      </a>
+      <a href="mailto:progressmokhathi@gmail.com" class="mp-contact-btn email">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M18 4.09961C20.1539 4.09961 21.9004 5.84609 21.9004 8V16C21.9004 18.1539 20.1539 19.9004 18 19.9004H6C3.84609 19.9004 2.09961 18.1539 2.09961 16V8C2.09961 5.84609 3.84609 4.09961 6 4.09961H18ZM3.90039 16C3.90039 17.1598 4.8402 18.0996 6 18.0996H18C19.1598 18.0996 20.0996 17.1598 20.0996 16V9.49805L13.5361 13.5361C12.5955 14.1147 11.4075 14.1084 10.4727 13.5205L3.90039 9.38672V16ZM6 5.90039C5.0746 5.90039 4.29039 6.49909 4.01074 7.33008L11.4316 11.9971C11.7861 12.2199 12.2361 12.2222 12.5928 12.0029L20.0195 7.43457C19.7725 6.54993 18.9636 5.90039 18 5.90039H6Z" fill="currentColor"/>
+        </svg>
+        progressmokhathi@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <footer class="mp-footer">
+    MP Tuts &middot; Mojalefa Progress Mokhathi &middot; BSc Mathematical Statistics
+  </footer>
+
+</body>
+</html>
